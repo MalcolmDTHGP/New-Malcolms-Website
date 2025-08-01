@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta 
+
+          rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Turret+Road:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
+  
+  <meta charset="UTF-8">
+  <title>M@lc0lm'$ Sk!Ll$</title>
+  <link rel="stylesheet" href="./css_dude.css">
+</head>
+<body>
+
+
+  <h1 
+    class="welcome floating-text" 
+    style="position: relative; bottom: -120px; font-size: 150px;"
+  >My Skills</h1>
+
+<ul 
+  style="
+    list-style-type: square; 
+    color: rgb(17, 200, 17); 
+    position: relative; 
+    left: px; 
+    top: 650px; 
+    font-size: 75px;
+  "
+  class="floating-text welcome"
+>
+<div>Drawing</div>
+ <div>Problem Solving</div>
+</div>Peacemaking</div>
+<div>Coding</div>
+<div>Gaming</div>
+</ul>
+
+
+<img 
+  src="https://previews.123rf.com/images/sdecoret/sdecoret1508/sdecoret150800056/44355068-green-lines-representing-a-digital-binary-code.jpg" 
+  style="width: 350px; height: 400px;position: relative; top: 525px; left: 525px;"
+  class = glitch
+>
+
+<img 
+  src="https://previews.123rf.com/images/sdecoret/sdecoret1508/sdecoret150800056/44355068-green-lines-representing-a-digital-binary-code.jpg" 
+  style="width: 350px; height: 400px;position: relative; top: 175px; left: -525px;"
+  class = glitch
+>
+
+
+  <!-- Fade overlay on page load -->
+  <div id="fade-overlay"></div>
+
+  
+<!-- Portal to Welcome -->
+<a href="./M@lc0lm'$ WeLc0m&.html" class="portal-back-button" id="portal-return"
+   style="position: relative; top: 200px; left: -575px;">
+  <img
+    class="portal-back-img2"
+    src="https://i.ibb.co/WGk3GWN/Portal.gif"
+    alt="Return Portal"
+  >
+</a>
+
+<!-- Portal to Achievements -->
+<a href="./M@lc0lm'$ @Ch!EvEm&Nt$j.html" class="portal-next-button" id="portal-next"
+   style="position: relative; top: -175px; left: 570px;">
+  <img
+    class="portal-next-img"
+    src="https://i.ibb.co/WGk3GWN/Portal.gif"
+    alt="Next Portal"
+  >
+</a>
+
+<!-- Fade overlays -->
+<div id="fade-screen-back"></div>
+<div id="fade-screen-next"></div>
+
+<!-- Styles -->
+<style>
+  #fade-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: black;
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 9999;
+  }
+
+  .portal-back-button,
+  .portal-next-button {
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .portal-back-img2,
+
+  .portal-next-img {
+    display: block;
+    width: 380px;
+    height: 380px;
+    transition: transform 0.3s ease;
+  }
+
+  .portal-back-img2 {
+    transform: scaleX(-1) rotate(45deg);
+  }
+
+  .portal-next-img {
+    transform: rotate(45deg);
+  }
+
+  .portal-back-button:hover .portal-back-img2 {
+    transform: scaleX(-1.1) rotate(45deg);
+  }
+
+  .portal-next-button:hover .portal-next-img {
+    transform: scale(1.1) rotate(45deg);
+  }
+
+  #fade-screen-back,
+  #fade-screen-next {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 9999;
+  }
+</style>
+
+<!-- Fade Scripts -->
+<script>
+  document.getElementById('portal-return').addEventListener('click', function(event) {
+    event.preventDefault();
+    const fade = document.getElementById('fade-screen-back');
+    fade.style.pointerEvents = 'auto';
+    fade.style.opacity = '1';
+    setTimeout(() => {
+      window.location.href = this.href;
+    }, 2000);
+  });
+
+  document.getElementById('portal-next').addEventListener('click', function(event) {
+    event.preventDefault();
+    const fade = document.getElementById('fade-screen-next');
+    fade.style.pointerEvents = 'auto';
+    fade.style.opacity = '1';
+    setTimeout(() => {
+      window.location.href = this.href;
+    }, 2000);
+  });
+</script>
+
+
+  <!-- Scripts -->
+  <script>
+    window.onload = () => {
+      const fadeOverlay = document.getElementById('fade-overlay');
+      fadeOverlay.style.opacity = '0';
+      setTimeout(() => fadeOverlay.style.display = 'none', 1000);
+    };
+
+    const portalReturn = document.getElementById('portal-return');
+    const fadeScreenBack = document.getElementById('fade-screen-back');
+
+    portalReturn.addEventListener('click', function(event) {
+      event.preventDefault();
+      portalReturn.style.cursor = 'default';
+      fadeScreenBack.style.pointerEvents = 'auto';
+      fadeScreenBack.style.opacity = '1';
+
+      setTimeout(() => {
+        window.location.href = portalReturn.href;
+      }, 2000);
+    });
+
+    const portalNext = document.getElementById('portal-next');
+    const fadeScreenNext = document.getElementById('fade-screen-next');
+
+    portalNext.addEventListener('click', function(event) {
+      event.preventDefault();
+      portalNext.style.cursor = 'default';
+      fadeScreenNext.style.pointerEvents = 'auto';
+      fadeScreenNext.style.opacity = '1';
+
+      setTimeout(() => {
+        window.location.href = portalNext.href;
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
+
+
+
+

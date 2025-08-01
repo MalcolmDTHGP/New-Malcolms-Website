@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Turret+Road:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
+  
+  <meta charset="UTF-8">
+
+  <meta charset="UTF-8">
+  <title>M@lc0lm'$ @Ch!EvEm&Nt$j</title>
+  <link rel="stylesheet" href="./css_dude.css">
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+
+
+  
+  <h1 class="welcome floating-text" style="position: relative; bottom: 680px; font-size: 150px;">
+    My Achievements
+  </h1>
+
+  <ul 
+  style="
+    list-style-type: square; 
+    color: rgb(17, 200, 17); 
+    position: relative; 
+    left: px; 
+    top: -225px; 
+    font-size: 40px;
+  "
+  class="floating-text welcome"
+>
+  <a href="https://www.hiddengeniusproject.org/" target="_blank" style="color: inherit; text-decoration: none;">
+   <div>I'm a Hidden Genius Project Member</div>
+  </a>
+<br>
+  <a href="https://www.fundingmonday.com/" target="_blank" style="color: inherit; text-decoration: none;">
+    <div>I Met the Founder Of Funding Monday</div>
+  </a>
+<br>
+  <a href="https://www.msboa.org/" target= "_blank" style="color: inherit; text-decoration: none;">
+    <div> Played In My State's Honors Band Twice</div>
+  </a>
+<br>
+  <a href="https://www.msboa.org/events/soloensemble.aspx" target= "_blank" style="color: inherit; text-decoration: none;">
+    <div>Ive Gotten 3 Gold Medals In The Michigan Solo And Duet Ensemble</div>
+  </a>
+</ul>
+
+
+
+
+  
+
+  
+
+  <!-- Portal to Skills -->
+  <a href="./M@lc0lm'$ Sk!Ll$.html" class="portal-back-button-achievements" id="portal-return-achievements">
+    <img
+      class="portal-back-img-achievements"
+      src="https://i.ibb.co/WGk3GWN/Portal.gif"
+      alt="Back to Skills"
+    >
+  </a>
+
+  <!-- Portal to Goals -->
+  <a href="./M@lc0lm'$ G0@L$.html" class="portal-next-button-achievements" id="portal-next-achievements">
+    <img
+      class="portal-next-img-achievements"
+      src="https://i.ibb.co/WGk3GWN/Portal.gif"
+      alt="To Goals"
+    >
+  </a>
+
+  <!-- Fade overlay for page load -->
+  <div id="fade-overlay-achievements"></div>
+
+  <!-- Fade overlay for portal transitions -->
+  <div id="fade-screen-skills"></div>
+  <div id="fade-screen-goals"></div>
+
+  <!-- Styles -->
+  <style>
+    #fade-overlay-achievements {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: black;
+      opacity: 1;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      z-index: 9999;
+    }
+
+    #fade-screen-skills,
+    #fade-screen-goals {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: black;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      z-index: 9999;
+    }
+
+    .portal-back-button-achievements,
+    .portal-next-button-achievements {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      display: inline-block;
+      cursor: pointer;
+      z-index: 1000;
+      overflow: visible; /* allow image hover scale */
+    }
+
+    .portal-back-button-achievements {
+      top: 475px;
+      left: -25px;
+    }
+
+    .portal-next-button-achievements {
+      top: 475px;
+      left: 1115px;
+      transform: rotate(90deg);
+    }
+
+    .portal-back-img-achievements,
+    .portal-next-img-achievements {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none; /* so clicks go to anchor only */
+      transition: transform 0.3s ease;
+    }
+
+    .portal-back-img-achievements {
+      transform: scaleX(-1) rotate(45deg);
+    }
+
+    .portal-back-button-achievements:hover .portal-back-img-achievements {
+      transform: scaleX(-1.1) rotate(45deg);
+    }
+
+    .portal-next-img-achievements {
+      transform: rotate(-45deg);
+    }
+
+    .portal-next-button-achievements:hover .portal-next-img-achievements {
+      transform: scale(1.1) rotate(-45deg);
+    }
+  </style>
+
+  <!-- Scripts -->
+  <script>
+    // Fade in on load
+    window.onload = () => {
+      const fadeIn = document.getElementById('fade-overlay-achievements');
+      fadeIn.style.opacity = '0';
+      setTimeout(() => fadeIn.style.display = 'none', 1000);
+    };
+
+    // Fade to black and go to Skills
+    const portalBack = document.getElementById('portal-return-achievements');
+    const fadeToSkills = document.getElementById('fade-screen-skills');
+
+    portalBack.addEventListener('click', function(event) {
+      event.preventDefault();
+      portalBack.style.cursor = 'default';
+      fadeToSkills.style.pointerEvents = 'auto';
+      fadeToSkills.style.opacity = '1';
+      setTimeout(() => {
+        window.location.href = portalBack.href;
+      }, 2000);
+    });
+
+    // Fade to black and go to Goals
+    const portalNext = document.getElementById('portal-next-achievements');
+    const fadeToGoals = document.getElementById('fade-screen-goals');
+
+    portalNext.addEventListener('click', function(event) {
+      event.preventDefault();
+      portalNext.style.cursor = 'default';
+      fadeToGoals.style.pointerEvents = 'auto';
+      fadeToGoals.style.opacity = '1';
+      setTimeout(() => {
+        window.location.href = portalNext.href;
+      }, 2000);
+    });
+  </script>

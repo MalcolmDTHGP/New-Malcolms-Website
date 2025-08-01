@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Turret+Road:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
+  
+  <meta charset="UTF-8">
+  <title>M@lc0lm'$ WebP@G&</title>
+  <link rel="stylesheet" href="./css_dude.css">
+</head>
+<body>
+
+
+  <h1 class = "welcome floating-text" 
+    style ="position: relative; top: -7.5px;"
+  > Welcome to My Website</h1>
+
+  <h1 
+  class = "enjoy floating-text-enjoy" 
+  style="position: relative; top: 460px; right: 235px; font-size: 200px;"
+  > I Hope <br> You Enjoy </h1>
+
+
+<a href="./M@lc0lm'$ Sk!Ll$.html" class="portal-enter-button" id="portal-enter"
+   style="position: relative; top: -150px; left: 525px;">
+  <img
+    class="portal-enter-img glitch2"
+    src="https://i.ibb.co/WGk3GWN/Portal.gif"
+    style="width: 500px; height: 500px;"
+    alt="Enter Portal"
+  >
+</a>
+
+<div id="fade-screen-enter"></div>
+
+<style>
+  .portal-enter-button {
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .portal-enter-img {
+    display: block;
+    transition: transform 0.3s ease;
+    pointer-events: auto;
+  }
+
+  .portal-enter-button:hover .portal-enter-img {
+    transform: scale(1.1);
+  }
+
+  #fade-screen-enter {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 9999;
+  }
+</style>
+
+<script>
+  const portalEnter = document.getElementById('portal-enter');
+  const fadeScreenEnter = document.getElementById('fade-screen-enter');
+
+  portalEnter.addEventListener('click', function(event) {
+    event.preventDefault(); // prevent instant navigation
+    portalEnter.style.cursor = 'default';
+    fadeScreenEnter.style.pointerEvents = 'auto';
+    fadeScreenEnter.style.opacity = '1'; // fade to black
+
+    setTimeout(() => {
+      window.location.href = portalEnter.href;
+    }, 2000); // wait for 1s fade + 1s pause
+  });
+</script>
+
+
+<div id="fade-screen"></div>
+
+<style>
+  #fade-screen {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: black;
+    opacity: 1; /* start black */
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 9999;
+  }
+</style>
+
+<script>
+  window.onload = () => {
+    const fadeScreen = document.getElementById('fade-screen');
+    fadeScreen.style.opacity = '0'; // fade in
+    setTimeout(() => fadeScreen.style.display = 'none', 1000);
+  };
+</script>
